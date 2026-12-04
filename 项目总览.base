@@ -1,0 +1,134 @@
+filters:
+  not:
+    - file.folder.startsWith("templates")
+    - file.folder.startsWith("docs")
+properties:
+  file.name:
+    displayName: 文件
+  file.folder:
+    displayName: 所在目录
+  group_id:
+    displayName: 组号
+  title:
+    displayName: 名称
+  type:
+    displayName: 文档类型
+  kind:
+    displayName: 资源形态
+  medium:
+    displayName: 作品媒介
+  inference_mode:
+    displayName: 生成机制
+  status:
+    displayName: 当前状态
+  members:
+    displayName: 成员
+  contributor:
+    displayName: 推荐人
+  demo_url:
+    displayName: 体验/演示链接
+  url:
+    displayName: 资源链接
+  tags:
+    displayName: 标签
+  updated:
+    displayName: 更新日期
+views:
+  - type: table
+    name: 立项总览
+    filters:
+      and:
+        - type == "project-proposal"
+    order:
+      - group_id
+      - title
+      - medium
+      - inference_mode
+      - status
+      - members
+      - updated
+      - file.folder
+    sort:
+      - property: group_id
+        direction: ASC
+    columnSize:
+      group_id: 80
+      title: 220
+      medium: 150
+      inference_mode: 120
+      status: 100
+      members: 200
+      updated: 110
+      file.folder: 220
+  - type: table
+    name: 结课作品总览
+    filters:
+      and:
+        - type == "project-readme"
+    order:
+      - group_id
+      - title
+      - medium
+      - status
+      - demo_url
+      - members
+      - updated
+      - file.folder
+    sort:
+      - property: group_id
+        direction: ASC
+    columnSize:
+      group_id: 80
+      title: 220
+      medium: 150
+      status: 100
+      demo_url: 260
+      members: 200
+      updated: 110
+      file.folder: 220
+  - type: table
+    name: 全班共享资源
+    filters:
+      and:
+        - type == "shared-resource"
+    order:
+      - title
+      - kind
+      - contributor
+      - url
+      - tags
+      - updated
+      - file.folder
+    sort:
+      - property: updated
+        direction: DESC
+      - property: title
+        direction: ASC
+    columnSize:
+      title: 240
+      kind: 110
+      contributor: 130
+      url: 280
+      tags: 200
+      updated: 110
+      file.folder: 180
+  - type: table
+    name: 共享 Skill
+    filters:
+      and:
+        - type == "skill"
+    order:
+      - title
+      - contributor
+      - tags
+      - updated
+      - file.folder
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      title: 220
+      contributor: 140
+      tags: 220
+      updated: 110
+      file.folder: 220

@@ -1,0 +1,53 @@
+# 密钥与个人凭证（严禁提交）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.*
+*credentials*.json
+
+# Obsidian 本地配置与插件（严禁整包塞进课程仓库）
+.obsidian/
+.trash/
+
+# 编辑器与操作系统缓存
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 依赖包与构建产物（保留源码与配置文件即可，勿提交依赖目录）
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+.next/
+.nuxt/
+.cache/
+
+# 巨型媒体与模型权重文件（请放外链，不要直接提交进 Git 仓库）
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin

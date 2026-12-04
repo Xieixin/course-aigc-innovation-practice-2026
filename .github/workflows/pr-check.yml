@@ -1,0 +1,40 @@
+name: PR 硬红线检查
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-check:
+    name: 运行 scripts/pr_check.py
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码（含对比基准）
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装 YAML 解析依赖
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: 执行硬红线检查
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/pr_check.py \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --pr-title "$PR_TITLE" \
+            --pr-author "$PR_AUTHOR"
