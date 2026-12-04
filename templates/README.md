@@ -10,4 +10,4 @@
 | [shared-resource-template.md](shared-resource-template.md) | `shared/形态-简称.md`（或子目录 `README.md`） | 随时自愿提 `[共享]` PR，分享项目、工具、网站、博主、Prompt、论文等任何形态资源 |
 | [skill-template.md](skill-template.md) | `projects/GXX-.../src/skills/.../SKILL.md` 或 `shared/skill-.../SKILL.md` | 可选：想把顺手的工作流封装成可复用 Agent Skill 时参考 |
 
-> **小提醒**：填完后请把所有 `【请填写...】` 提示语替换成你的真实内容；顶部 YAML 中的 `@GitHub用户名` 请务必保留双引号（如 `"@zhangsan"`）。
+> **小提醒**：填完后请把所有 `【请填写...】` 提示语替换成你的真实内容；顶部 YAML 中的 `@GitHub用户名` 请务必保留双引号（如 `"@zhangsan"`）。如果拿不准每一栏该写到什么深度，先去 [../docs/经典标杆案例与调研范本.md](../docs/经典标杆案例与调研范本.md) 挑 2 个同门类真实经典案例对照看。
