@@ -7,7 +7,7 @@
 ## 一、首次拿到本仓库（只需做一次）
 
 1. 在 GitHub 网页点右上角 **Fork**，复制到自己账号下。
-2. 克隆你自己的 Fork 到本地，并加上上游源仓 `upstream`（以下地址待老师建好远端仓后替换为正式 URL）：
+2. 克隆你自己的 Fork 到本地，并加上课程上游源仓 `upstream`：
 
 ```bash
 git clone https://github.com/你的用户名/course-aigc-innovation-practice-2026.git

@@ -27,9 +27,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 ALLOWED_STUDENT_PREFIXES = (
     "[立项]",
-    "[结课交付]",
+    "[结课汇报]",
+    "[最终作品]",
     "[方案变更]",
-    "[寒假冲优]",
     "[共享]",
 )
 MAINTAINER_PREFIX = "[维护]"
@@ -129,7 +129,7 @@ UNQUOTED_AT_RE = re.compile(r"^(\s*(?:-\s*|[A-Za-z0-9_-]+\s*:\s*))(@[^\s'\"#,\]]
 
 def run_git(args: Sequence[str]) -> Tuple[int, str]:
     proc = subprocess.run(
-        ["git", *args],
+        ["git", "-c", "core.quotepath=false", *args],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -422,7 +422,7 @@ def check_files(
         title = pr_title.strip()
         if title.startswith("[共享]") and touched_groups:
             errors.append("[类型不匹配] `[共享]` PR 请只改动 `shared/` 目录，不要混入 `projects/` 改动。")
-        if title.startswith(("[立项]", "[方案变更]", "[结课交付]", "[寒假冲优]")):
+        if title.startswith(("[立项]", "[方案变更]", "[结课汇报]", "[最终作品]")):
             if not touched_groups:
                 errors.append(f"[类型不匹配] `{title[:6]}` PR 未改动任何 `projects/GXX-项目简称/` 文件。")
             elif touched_shared:
@@ -431,11 +431,11 @@ def check_files(
                 gdir = next(iter(touched_groups))
                 if not (REPO_ROOT / "projects" / gdir / "proposal.md").exists():
                     errors.append(f"[缺少文件] `[立项]` PR 须包含 `projects/{gdir}/proposal.md`。")
-            if title.startswith("[结课交付]") and len(touched_groups) == 1:
+            if title.startswith(("[结课汇报]", "[最终作品]")) and len(touched_groups) == 1:
                 gdir = next(iter(touched_groups))
                 if not (REPO_ROOT / "projects" / gdir / "README.md").exists():
-                    errors.append(f"[缺少文件] `[结课交付]` PR 须包含 `projects/{gdir}/README.md`。")
-                if not (REPO_ROOT / "projects" / gdir / "postmortem.md").exists():
+                    errors.append(f"[缺少文件] `{title[:6]}` PR 须包含 `projects/{gdir}/README.md`（并写明全员个人网站链接）。")
+                if title.startswith("[最终作品]") and not (REPO_ROOT / "projects" / gdir / "postmortem.md").exists():
                     warnings.append(
                         f"提示：`projects/{gdir}/` 下未见独立 `postmortem.md`（若已把失败复盘表写进 `README.md` 独立一节则符合要求）。"
                     )
